@@ -271,23 +271,50 @@ class ThisCharmingManTests(unittest.TestCase):
     def test_the_chorus_changes_chord_every_half_bar(self):
         chorus = [s for s in self.SONG["sections"] if s["name"] == "Chorus 1"][0]
         bars = jsdata.section_chords(chorus)
-        self.assertEqual(bars[:4], ["Cadd9,Bm/D", "Em,A", "Cadd9,A7", "Em"])
+        self.assertEqual(bars[:4], ["Cadd9,Bm7", "Em,A", "Cadd9,A7", "Em"])
+
+    def test_the_verse_loop_changes_chord_with_its_riff(self):
+        # "The verse is a four-bar loop, A7sus2 | C Bm7 | G | G D"
+        want = {"i3": "A7sus2", "v0": "C,Bm7", "v1": "G", "v2": "G,D"}
+        for section in self.SONG["sections"]:
+            if not section["name"].startswith("Verse"):
+                continue
+            for bar, (chord, riff) in enumerate(zip(jsdata.section_chords(section),
+                                                    section_riff(section))):
+                with self.subTest(section=section["name"], bar=bar + 1):
+                    self.assertEqual(chord, want[riff])
+
+    def test_what_the_record_corrected(self):
+        def at(name, step):
+            tok = parse_riff_bar(self.SONG["riffs"][name])[step]
+            return [(n["str"], n["fret"]) for n in tok] if isinstance(tok, list) else tok
+        self.assertEqual(at("v1", 10), [(3, 0)])    # open G a sixteenth earlier
+        self.assertIsNone(at("v1", 11))
+        self.assertEqual(at("v0", 14), [(4, 0)])    # the verse ends this bar on open B
+        self.assertEqual(at("i4", 14), [(4, 10)])   # the intro doesn't
+        self.assertTrue(parse_riff_bar(self.SONG["riffs"]["c2"])[0][0]["slideIn"])
+        for name in ("c4", "c6", "c7", "c8"):       # down the neck, struck twice, back up
+            with self.subTest(riff=name):
+                self.assertEqual(at(name, 11), [(1, 3), (2, 5), (3, 4), (4, 5)])
+                self.assertEqual(at(name, 12), at(name, 11))
+                self.assertEqual(at(name, 14), [(s, f + 2) for s, f in at(name, 12)])
 
     def test_the_slides_the_readme_counts(self):
-        # "five notes reached by sliding rather than plucking, forty slid
-        # into from a couple of frets below, and the chords that slide
-        # away at the two stops"
-        counts = {"slid": 0, "slideIn": 0, "slideOut": 0}
-        stops = set()
+        # "five notes are reached by sliding rather than plucking"; chords
+        # slide away at the two stops and in the "six strummed chorus bars"
+        slid, slide_out, slide_in = 0, set(), {}
+        names = [n for s in self.SONG["sections"] for n in section_riff(s)]
         for bar, step, tok in song_steps(self.SONG):
             for n in tok if isinstance(tok, list) else []:
-                for k in counts:
-                    counts[k] += n[k]
+                slid += n["slid"]
                 if n["slideOut"]:
-                    stops.add(bar)
-        self.assertEqual(counts["slid"], 5)
-        self.assertEqual(counts["slideIn"], 40)
-        self.assertEqual(len(stops), 2)
+                    slide_out.add(bar)
+                if n["slideIn"]:
+                    slide_in[bar] = slide_in.get(bar, 0) + 1
+        self.assertEqual(slid, 5)
+        self.assertEqual(len(slide_out), 2 + 6)
+        self.assertEqual({names[b - 1] for b in slide_in},
+                         {"i4", "v0", "v1", "v2", "c2", "c4", "c6", "c7", "c8"})
 
     def test_the_cue_slot_count(self):
         self.assertEqual(len(jsdata.line_bars(self.SONG)), 32)

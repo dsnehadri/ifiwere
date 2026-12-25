@@ -365,17 +365,18 @@ thischarmingman: {
   facts: [
     ["Sounding key","A major"],
     ["Capo","2nd fret &mdash; Marr's own G-shape fingering"],
-    ["Metre","4/4 &mdash; chorus bars split in half"],
+    ["Metre","4/4 &mdash; many bars split in half"],
     ["Tempo","104 BPM"],
     ["Feel","sixteenth-note riff"],
-    ["Tuning","Standard (Marr tuned up to F#)"]
+    ["Tuning","Standard (Marr tuned up to F#); the record is about 40 cents flat"]
   ],
   shapes: {
     G:       { frets:[3,2,0,0,3,3],   fingers:[2,1,0,0,3,4], bass:0, sub:"sounds A" },
     A7sus2:  { frets:[-1,0,2,0,0,0],  fingers:[0,0,1,0,0,0], bass:1, sub:"sounds B7sus2" },
     C:       { frets:[-1,3,2,0,1,0],  fingers:[0,3,2,0,1,0], bass:1, sub:"sounds D" },
     Cadd9:   { frets:[-1,3,2,0,3,0],  fingers:[0,2,1,0,3,0], bass:1, sub:"sounds Dadd9" },
-    "Bm/D":  { frets:[-1,5,4,4,3,-1], fingers:[0,4,2,3,1,0], bass:1, sub:"sounds C#m/E" },
+    Bm7:     { frets:[-1,2,0,2,0,2],  fingers:[0,1,0,2,0,3], bass:1, sub:"sounds C#m7" },
+    D:       { frets:[-1,-1,0,2,3,2], fingers:[0,0,0,1,3,2], bass:2, sub:"sounds E" },
     Em:      { frets:[0,2,2,0,0,0],   fingers:[0,2,3,0,0,0], bass:0, sub:"sounds F#m" },
     A:       { frets:[-1,0,2,2,2,0],  fingers:[0,0,1,2,3,0], bass:1, sub:"sounds B" },
     A7:      { frets:[-1,0,2,0,2,0],  fingers:[0,0,2,0,3,0], bass:1, sub:"sounds B7" }
@@ -386,54 +387,54 @@ thischarmingman: {
     i1:  "r . G12+B12 G12+B12 r G11+B10 . G11+B10 r G12+B13 . D12x G12+B12 . G11+B10 .",
     i2:  "G11+B10 G12s+B12s G12 e0 r e10 . e10~ . G7~ . B7~ e7~ . B10 .",
     i3:  "G9 . G9~ B8~ . G9~ . e7 r e0~ . G9~ B8 . B10 .",
-    i4:  "G9 . G9~ B8~ . G9~ . e0~ . G11i~+B10i~ . G11~ e0~ . G11+B10 .",
+    i4:  "G9 . G9~ B8~ . G9~ . e0~ . G11i~+B10i~ . G11~ e0~ . B10 .",
     i5:  "G11 G12s . G12+B12 r G11+B10 . G11+B10 r G12+B13 . D12x G12+B12 . G11+B10 .",
-    i6:  "G11+B10 G12s~+B12s~ G12 e0 r e10 . e10 r . . . r . D12x+G12x+B12x .",
-    v1:  "G4i~ . B3~ . G0 . G0~ B3~ r B3~ . G0~ e0~ . B3 .",
+    i6:  "G11+B10 G12s~+B12s~ G12 e0 r e10 . e10 r . . . . . . .",
+    v0:  "G9 . G9~ B8~ . G9~ . e0~ . G11i~+B10i~ . G11~ e0~ . B0 .",
+    v1:  "G4i~ . B3~ . G0 . G0~ B3~ r B3~ G0~ . e0~ . B3 .",
     v2:  "G4i~ . B3~ . G0 . G0 B7 r B7~ G7~ . e0~ . B7 .",
     c1:  "D10~ . G9~ . B8~ . G9 . D9~ . G7~ . B7~ . G7 .",
-    c2:  "D14~ . G12~ . B12 . B0 . A12~ . D11~ . G12~ . B12 .",
+    c2:  "D14i~ . G12~ . B12 . B0 . A12~ . D11~ . G12~ . B12 .",
     c3:  "D10~ . G9~ . B8~ . e10 . A12~ . D11~ . G12~ . e12 .",
-    c4:  "E0~ . A7~+D9~+G7~+B8~ . A7~+D7~+G7~+B7~ A7+D7+G7+B7 A7x+D7x+G7x+B7x A7+D9+G7+B8 r A7+D9+G7+B8 r . A3+D5+G4+B5 . A5+D7+G6+B7 .",
+    c4:  "E0~ . A7~+D9~+G7~+B8~ . A7~+D7~+G7~+B7~ A7+D7+G7+B7 A7x+D7x+G7x+B7x A7+D9+G7+B8 r A7+D9+G7+B8 A7o+D9o+G7o+B8o A3+D5+G4+B5 A3+D5+G4+B5 . A5i+D7i+G6i+B7i .",
     c5:  "E0~ . A7~+D9~+G7~+B8~ A7~+D9~+G7~+B8~ A7~+D7~+G7~+B7~ A7~+D7~+G7~+B7~ A7~+D7~+G7~+B7~ A7~+D9~+G7~+B8~ A7o+D9o+G7o+B8o r . . r . . .",
-    c6:  "E0~ . A7~+D9~+G7~+B8~ A7~+D9~+G7~+B8~ A7~+D7~+G7~+B7~ A7+D7+G7+B7 A7x+D7x+G7x+B7x A7+D9+G7+B8 r A7+D9+G7+B8 r . A3+D5+G4+B5 . A5+D7+G6+B7 .",
-    c7:  "E0~ . A7~+D9~+G7~+B8~ A7~+D9~+G7~+B8~ A7+D7+G7+B7 A7x+D7x+G7x+B7x A7x+D7x+G7x+B7x A7+D9+G7+B8 r A7+D9+G7+B8 r . A3+D5+G4+B5 . A5+D7+G6+B7 .",
-    c8:  "E0~ . A7~+D9~+G7~+B8~ A7~+D9~+G7~+B8~ A7~+D7~+G7~+B7~ A7~+D7~+G7~+B7~ A7~+D7~+G7~+B7~ A7+D9+G7+B8 r A7+D9+G7+B8 . A3x+D5x+G4x+B5x A3+D5+G4+B5 . A5+D7+G6+B7 .",
-    c9:  "r . A7+D9+G7+B8 A7+D9+G7+B8 A7+D7+G7+B7 A7+D7+G7+B7 A7+D7+G7+B7 A7+D9+G7+B8 A7o+D9o+G7o+B8o r . . r . . ."
+    c6:  "E0~ . A7~+D9~+G7~+B8~ A7~+D9~+G7~+B8~ A7~+D7~+G7~+B7~ A7+D7+G7+B7 A7x+D7x+G7x+B7x A7+D9+G7+B8 r A7+D9+G7+B8 A7o+D9o+G7o+B8o A3+D5+G4+B5 A3+D5+G4+B5 . A5i+D7i+G6i+B7i .",
+    c7:  "E0~ . A7~+D9~+G7~+B8~ A7~+D9~+G7~+B8~ A7+D7+G7+B7 A7x+D7x+G7x+B7x A7x+D7x+G7x+B7x A7+D9+G7+B8 r A7+D9+G7+B8 A7o+D9o+G7o+B8o A3+D5+G4+B5 A3+D5+G4+B5 . A5i+D7i+G6i+B7i .",
+    c8:  "E0~ . A7~+D9~+G7~+B8~ A7~+D9~+G7~+B8~ A7~+D7~+G7~+B7~ A7~+D7~+G7~+B7~ A7~+D7~+G7~+B7~ A7+D9+G7+B8 r A7+D9+G7+B8 A7o+D9o+G7o+B8o A3x+D5x+G4x+B5x A3+D5+G4+B5 . A5i+D7i+G6i+B7i ."
   },
   sections: [
-    { name:"Intro", chords:"G G A7sus2 C G G",
+    { name:"Intro", chords:"G G A7sus2 C,Bm7 G G",
       riff:"i1 i2 i3 i4 i5 i6", lines:[5] },
-    { name:"Verse 1", chords:"A7sus2 C G G A7sus2 C G G A7sus2 C G G A7sus2 C G G A7sus2 C G G A7sus2 C",
-      riff:"i3 i4 v1 v2 i3 i4 v1 v2 i3 i4 v1 v2 i3 i4 v1 v2 i3 i4 v1 v2 i3 i4", lines:[0,2,5,7,8,9,13,14,17,21] },
-    { name:"Chorus 1", chords:"Cadd9,Bm/D Em,A Cadd9,A7 Em Cadd9,Bm/D Em,A Cadd9,A7 Em Em",
+    { name:"Verse 1", chords:"A7sus2 C,Bm7 G G,D A7sus2 C,Bm7 G G,D A7sus2 C,Bm7 G G,D A7sus2 C,Bm7 G G,D A7sus2 C,Bm7 G G,D A7sus2 C,Bm7",
+      riff:"i3 v0 v1 v2 i3 v0 v1 v2 i3 v0 v1 v2 i3 v0 v1 v2 i3 v0 v1 v2 i3 v0", lines:[0,2,5,7,8,9,13,14,17,21] },
+    { name:"Chorus 1", chords:"Cadd9,Bm7 Em,A Cadd9,A7 Em Cadd9,Bm7 Em,A Cadd9,A7 Em Em",
       riff:"c1 c2 c3 c4 c1 c2 c3 c4 c5", lines:[0,1,3,5,8] },
-    { name:"Verse 2", chords:"G G A7sus2 C G G A7sus2 C G G A7sus2 C G G A7sus2 C",
-      riff:"v1 v2 i3 i4 v1 v2 i3 i4 v1 v2 i3 i4 v1 v2 i3 i4", lines:[0,3,7,9,10,11,13,14,15] },
-    { name:"Chorus 2", chords:"Cadd9,Bm/D Em,A Cadd9,A7 Em Cadd9,Bm/D Em,A Cadd9,A7 Em Cadd9,Bm/D Em,A Cadd9,A7 Em",
+    { name:"Verse 2", chords:"G G,D A7sus2 C,Bm7 G G,D A7sus2 C,Bm7 G G,D A7sus2 C,Bm7 G G,D A7sus2 C,Bm7",
+      riff:"v1 v2 i3 v0 v1 v2 i3 v0 v1 v2 i3 v0 v1 v2 i3 v0", lines:[0,3,7,9,10,11,13,14,15] },
+    { name:"Chorus 2", chords:"Cadd9,Bm7 Em,A Cadd9,A7 Em Cadd9,Bm7 Em,A Cadd9,A7 Em Cadd9,Bm7 Em,A Cadd9,A7 Em",
       riff:"c1 c2 c3 c6 c1 c2 c3 c7 c1 c2 c3 c6", lines:[0,1,3,5,7,9,10] },
-    { name:"Outro", chords:"Cadd9,Bm/D Em,A Cadd9,A7 Em Em",
-      riff:"c1 c2 c3 c8 c9" }
+    { name:"Outro", chords:"Cadd9,Bm7 Em,A Cadd9,A7 Em Em",
+      riff:"c1 c2 c3 c8 c5" }
   ],
   patterns: [
-    { name:"Marr's riff (per Songsterr)", riff:true,
-      desc:"<b>The lead guitar, note for note</b>, from the Lead Guitar part of the Songsterr transcription. Each number in the grid is a fret on that string, counted from the capo; <b>x</b> is a dead, muted note. The riff moves on sixteenth notes, so there are sixteen steps to the bar. Two bars of the verse loop sit high on the neck and two drop down to open strings, and the chorus walks down from the D string before a strummed chord at the 7th fret closes each four bars.<br><b>Slides</b>, as the transcription marks them: <b>/12</b> (dashed) means don't pluck &mdash; slide the finger already on that string up to the 12th fret and let the slide sound the note, as in intro bars 2, 5 and 6. <b>&#8599;4</b> means pluck a fret or two below and slide up into the 4th, as at the top of every open-string bar of the verse. <b>7&#8600;</b> (dashed) means slide the held chord down the neck as it dies, at the stop after each chorus." },
+    { name:"Marr's riff, note for note", riff:true,
+      desc:"<b>The lead guitar, note for note</b>, from the Lead Guitar part of the Songsterr transcription, corrected against the record's own guitars. Each number in the grid is a fret on that string, counted from the capo; <b>x</b> is a dead, muted note. The riff moves on sixteenth notes, so there are sixteen steps to the bar. Two bars of the verse loop sit high on the neck and two drop down to open strings, and the chorus walks down from the D string before a strummed chord at the 7th fret closes each four bars.<br><b>Slides</b>: <b>/12</b> (dashed) means don't pluck &mdash; slide the finger already on that string up to the 12th fret and let the slide sound the note, as in intro bars 2, 5 and 6. <b>&#8599;4</b> means pluck a fret or two below and slide up into the 4th, as at the top of every open-string bar of the verse and on the 14th fret in the second bar of the chorus. <b>7&#8600;</b> (dashed) means slide the held chord down the neck as it dies: at the two stops, and in the strummed bar that closes each chorus line. There the hand slides from the 7th-fret chord down to the 3rd to 5th frets, strikes that chord twice, then slides it up two frets." },
     { name:"Acoustic: bass and strum (per Songsterr)",
       steps:[{b:1,f:"p"},null,{strum:"d"},null,{b:1,f:"p"},null,{strum:"d"},null,{b:1,f:"p"},null,{strum:"d"},null,{b:1,f:"p"},null,{strum:"d"},null],
       desc:"<b>Bass note on the beat, chord on the &ldquo;and&rdquo;</b>. This is what the transcription's acoustic guitar plays through the verses, and a good way to play along without the riff. In the chorus that part just strikes each chord as it arrives &mdash; the next pattern." },
     { name:"Chords on the changes (per Songsterr)",
       steps:[{strum:"d"},null,null,null,null,null,null,null,{strum:"d"},null,null,null,null,null,null,null],
-      desc:"<b>One strum per chord</b>, on beats 1 and 3, which is how the transcription's rhythm and acoustic guitars play the chorus. Also the learning pattern: in the chorus the chord changes every two beats, so get <code>Cadd9 &rarr; Bm/D &rarr; Em &rarr; A</code> clean with this first." }
+      desc:"<b>One strum per chord</b>, on beats 1 and 3, which is how the transcription's rhythm and acoustic guitars play the chorus. Also the learning pattern: in the chorus the chord changes every two beats, so get <code>Cadd9 &rarr; Bm7 &rarr; Em &rarr; A</code> clean with this first." }
   ],
   notes: [
     { cls:"good", h:"Capo 2 is Marr's tuning, in standard tuning",
-      body:"<p>Johnny Marr recorded this tuned up: &ldquo;I'm tuned up to F# and I finger it in G, so it comes out in A.&rdquo; A <b>capo at the 2nd fret</b> raises every string by the same whole step, so you can keep standard tuning, use Marr's own fingering and match the record's pitch.</p><p>Every fret number on this page counts from the capo. The riff opens on the <b>G and B strings, both at the 12th fret</b>, twelve frets above the capo. Set the capo to <b>None</b> to play the same fingering a whole step lower, in G.</p><p>The record actually sits a fraction flat of A, so to play along exactly, tune down a touch.</p>" },
+      body:"<p>Johnny Marr recorded this tuned up: &ldquo;I'm tuned up to F# and I finger it in G, so it comes out in A.&rdquo; A <b>capo at the 2nd fret</b> raises every string by the same whole step, so you can keep standard tuning, use Marr's own fingering and match the record's pitch.</p><p>Every fret number on this page counts from the capo. The riff opens on the <b>G and B strings, both at the 12th fret</b>, twelve frets above the capo. Set the capo to <b>None</b> to play the same fingering a whole step lower, in G.</p><p><b>The record is about 40 cents flat</b>, close to halfway down to the next semitone, so a guitar in normal tuning clashes with it. To play along with the record, set your tuner's reference to <b>A = 430 Hz</b> instead of 440, then tune as usual.</p>" },
     { h:"What you hold, and what you hear",
-      body:"<p>The chord names are the <b>shapes you hold</b>. At capo 2 each one sounds a whole step higher:</p><ul><li><b>A7sus2</b> <code>x02000</code> sounds <b>B7sus2</b>. Chord charts call it Bm7, but Marr's voicing has no third.</li><li><b>C</b> sounds <b>D</b>, <b>G</b> sounds <b>A</b> (home)</li><li><b>Cadd9</b> sounds <b>Dadd9</b>, <b>Bm/D</b> sounds <b>C#m/E</b></li><li><b>Em</b> sounds <b>F#m</b>, <b>A</b> sounds <b>B</b>, <b>A7</b> sounds <b>B7</b></li></ul><p>The verse is a four-bar loop, <code>A7sus2 C G G</code>. In the chorus the chord changes <b>every half bar</b>, <code>Cadd9 Bm/D | Em A | Cadd9 A7 | Em</code>, so those chips show two chords each. One change is left out: in the second bar of the verse loop the rhythm guitar moves to <code>Em7/B</code> (<code>x20000</code>) for beat 4, and the grid shows the whole bar as <code>C</code>.</p>" },
+      body:"<p>The chord names are the <b>shapes you hold</b>. At capo 2 each one sounds a whole step higher:</p><ul><li><b>A7sus2</b> <code>x02000</code> sounds <b>B7sus2</b>. Chord charts call it Bm7, but Marr's voicing has no third.</li><li><b>C</b> sounds <b>D</b>, <b>G</b> sounds <b>A</b> (home)</li><li><b>Cadd9</b> sounds <b>Dadd9</b>, <b>Bm7</b> sounds <b>C#m7</b>, <b>D</b> sounds <b>E</b></li><li><b>Em</b> sounds <b>F#m</b>, <b>A</b> sounds <b>B</b>, <b>A7</b> sounds <b>B7</b></li></ul><p>The verse is a four-bar loop, <code>A7sus2 | C Bm7 | G | G D</code>. In the chorus the chord changes <b>every half bar</b>, <code>Cadd9 Bm7 | Em A | Cadd9 A7 | Em</code>. A chip showing two chords means change on beat 3.</p><p>Two things the chips simplify. In the verse, only the root and fifth of that <code>Bm7</code> can be heard, so a plain <code>Bm</code> is just as right. And the chorus's closing <code>Em</code> bar really moves at the end: to a <code>C</code> chord just before beat 4, then up to a <code>D</code> on the &ldquo;and&rdquo; of 4. Those are the two chords the riff slides between.</p>" },
     { h:"Where everything sits",
       body:"<p>The <b>intro</b> is six bars. Bars 1 and 2 are the riff alone, with no rhythm guitar; the grid names them <code>G</code> because that's the harmony the riff implies. The singing starts with a pickup in bar 6.</p><p>The <b>first chorus ends on a stop</b>: half a bar of <code>Em</code>, then silence before the second verse comes in. The riff plays that gap; with a chord pattern, leave it yourself. The second chorus runs three times round, and the outro is one more loop, ending on the same stop.</p><p>The second verse is the first verse's loop started halfway: it begins on the two <code>G</code> bars.</p>" },
     { cls:"warn", h:"Where this came from",
-      body:"<p>Everything here comes from one source, the <b>Songsterr transcription</b> of the single. The <b>riff</b> is its Lead Guitar part (a '54 Telecaster) converted note for note. The <b>chords</b> come from its Rhythm and Acoustic guitar parts and the chord names the transcriber gives them. The <b>sections and bar count</b> are its section markers. The <b>cue slots</b> come from the timing of its vocal part: a new slot wherever the singing starts again after a beat or more of rest. Its lyric text was not used.</p><p>Its tempo marking is <b>104 BPM</b>, which matches three tempo databases (103&ndash;104), and the 70 bars come to 2:41, the length of the single. That's one transcriber's reading, and this page hasn't checked it against the audio. The record has roughly fifteen guitar tracks plus bass and drums, and this page plays one guitar at a time.</p><p>An earlier version of this page followed published chord charts and a riff tab from other sites. It had the right key, but the bar count and the opening of the riff were wrong.</p>" }
+      body:"<p>The starting point was the <b>Songsterr transcription</b> of the single: its Lead Guitar part for the riff, its Rhythm and Acoustic parts for the chords, its section markers, and the timing of its vocal part for the cue slots. Its lyric text was not used.</p><p>It has since been <b>checked against the record's own guitars</b>, separated from the single. At <b>104 BPM</b> the 70 bars come to 2:41, and they line up from first note to last. In a blind test, all 62 bars outside the strummed ones matched the riff this page puts there better than any other bar of the riff.</p><p><b>What the record changed:</b> the open G in the first low verse bar comes a step earlier; the verse's second bar ends on an open B, not the 11th-fret pair; intro bar 4 ends on the B string alone; bar 6 stops dead, with no muted strum; the chorus's 14th-fret note is slid into; and the strummed bars slide down and back up where the transcription had rests. In the chords, <code>Bm7</code> replaces <code>Bm/D</code>, and arrives on beat 3 of the verse's second bar.</p><p><b>What's less certain:</b> the <code>D</code> in the verse's fourth bar is this page's own reading of the bass and the riff; published charts stay on <code>G</code>. Muted strums are too quiet to confirm. The recording gives pitches, not strings, so fingerings are still the transcriber's. The acoustic strumming pattern and the cue slots weren't checked. The record layers roughly fifteen guitar tracks, and this page plays one at a time.</p>" }
   ]
 }
 

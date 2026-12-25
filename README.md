@@ -142,22 +142,30 @@ patterns are idiomatic alternatives. The one-chord-per-bar grid names each bar b
 **downbeat** chord: the fourth bar of each loop really has two chords, several chorus bars sit
 over a held bass note, and nearly every chord is pushed an eighth early.
 
-**This Charming Man** — everything comes from one source, the Songsterr transcription of the
-single. Marr tuned up to F# and fingered in G, so the record sounds in A; a **capo at 2** in
-standard tuning does the same, so every fret on the page is Marr's own, counted from the capo.
-The default pattern is **his lead part, note for note**, converted from the transcription's Lead
-Guitar track. It opens on the G and B strings at the 12th fret. Its slides are kept as the
-transcription marks them: five notes reached by sliding rather than plucking, forty slid into
-from a couple of frets below, and the chords that slide away at the two stops. It marks no
-hammer-ons or pull-offs. The chords come from the Rhythm and Acoustic parts and the transcriber's chord
-labels. The chorus changes every half bar, hence the split bars. One beat-4 change in the verse
-loop (`Em7/B`) is shown as the bar's `C`, and the first two intro bars, which are the riff alone,
-are named `G`. The sections and the 70 bars are the transcription's markers, and 70 bars at its
-104 BPM come to 2:41, the single's length. The 32 cue slots are timed from its vocal part (a new
-slot wherever singing resumes after a beat or more of rest); its words were not used. One
-transcriber's reading, not checked against the audio here. An earlier version of this entry
-followed published chord charts and a riff tab instead, and got the bar count and the riff's
-opening wrong.
+**This Charming Man** — built from the Songsterr transcription of the single, then checked
+against the record's own guitars (a guitars-only separation of the single). Marr tuned up to F#
+and fingered in G, so the record sounds in A; a **capo at 2** in standard tuning does the same,
+so every fret on the page is Marr's own, counted from the capo. The record runs about **40 cents
+flat**, so playing along needs a tuner set to A = 430 Hz.
+
+The default pattern is **his lead part, note for note**, opening on the G and B strings at the
+12th fret. The 70 bars at 104 BPM (2:41, the single's length) line up from start to end, and in a
+blind test all 62 bars outside the strummed ones matched their own riff bar better than any other.
+The audio changed these: the open G in the first low verse bar is a sixteenth earlier; the verse's
+second bar ends on an open B string; intro bar 4 ends on the B string alone; bar 6 has no muted
+strum; the 14th-fret note in the chorus is slid into; the last bar starts on the low E; and the six
+strummed chorus bars slide down and back up where the transcription had rests. Every slide it
+marked was confirmed: five notes are reached by sliding rather than plucking.
+
+The chords come from the Rhythm and Acoustic parts, with two corrections. `Bm7` (sounding C#m7)
+replaces `Bm/D` in the chorus, and it arrives on beat 3 of the verse's second bar, which the bass on
+the full mix confirms. The `D` in the verse's fourth bar is this page's own reading of the bass and
+the riff; published charts stay on `G`. Many bars hold two chords, one per half. The first two
+intro bars are the riff alone and are named `G`.
+
+Not settled by the audio: which string each note is on, the muted strums, the acoustic strumming
+pattern, and the 32 cue slots, which are timed from the transcription's vocal part (a new slot
+wherever singing resumes after a beat or more of rest; its words were not used).
 
 Treat all of these as practice scaffolds rather than authoritative transcriptions.
 
