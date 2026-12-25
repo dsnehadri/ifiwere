@@ -47,6 +47,11 @@ def section_riff(section):
     return section.get("riff", "").split()
 
 
+def section_parts(section):
+    """{part name: [riff bar names]} -- the record's separate lines."""
+    return {name: bars.split() for name, bars in section.get("parts", {}).items()}
+
+
 class RiffGrammarTests(unittest.TestCase):
 
     def test_the_port_still_matches_app_js(self):
@@ -123,9 +128,34 @@ class RiffDataTests(unittest.TestCase):
                     for name in section_riff(section):
                         self.assertIn(name, song["riffs"])
 
+    def test_every_part_names_one_riff_bar_per_bar(self):
+        for song_id, song in RIFF_SONGS.items():
+            for section in song["sections"]:
+                for part, bars in section_parts(section).items():
+                    with self.subTest(song=song_id, section=section["name"], part=part):
+                        self.assertEqual(len(bars), len(jsdata.section_chords(section)))
+                        self.assertLessEqual(set(bars), set(song["riffs"]))
+
+    def test_every_section_has_the_same_parts(self):
+        # The engine looks a part up in whichever bar is playing.
+        for song_id, song in SONGS.items():
+            with self.subTest(song=song_id):
+                self.assertEqual(len({tuple(sorted(section_parts(s)))
+                                      for s in song["sections"]}), 1)
+
+    def test_a_pattern_names_a_part_the_song_has(self):
+        for song_id, song in SONGS.items():
+            for pattern in song["patterns"]:
+                if isinstance(pattern.get("riff"), str):
+                    with self.subTest(song=song_id, pattern=pattern["name"]):
+                        for section in song["sections"]:
+                            self.assertIn(pattern["riff"], section_parts(section))
+
     def test_every_riff_bar_is_played_somewhere(self):
         for song_id, song in RIFF_SONGS.items():
-            used = {name for section in song["sections"] for name in section_riff(section)}
+            used = {name for section in song["sections"]
+                    for bars in [section_riff(section), *section_parts(section).values()]
+                    for name in bars}
             with self.subTest(song=song_id):
                 self.assertEqual(used, set(song["riffs"]))
 
@@ -261,6 +291,74 @@ class ThisCharmingManTests(unittest.TestCase):
 
     def test_the_cue_slot_count(self):
         self.assertEqual(len(jsdata.line_bars(self.SONG)), 32)
+
+
+class IfIWereTests(unittest.TestCase):
+    """Claims the song's notes make about the record's line."""
+
+    SONG = SONGS["ifiwere"]
+    OPEN = [40, 45, 50, 55, 59, 64]
+
+    def notes(self, name):
+        """[(step, MIDI pitch)] of one riff bar."""
+        return [(step, self.OPEN[n["str"]] + n["fret"])
+                for step, tok in enumerate(parse_riff_bar(self.SONG["riffs"][name]))
+                for n in tok or []]
+
+    def test_every_bar_starts_with_the_thumb_on_the_d_string(self):
+        # In the one-hand line and, once it has come in, the low part.
+        for section in self.SONG["sections"]:
+            for name in section_riff(section) + section_parts(section)["low"]:
+                if name == "rest":
+                    continue
+                with self.subTest(section=section["name"], riff=name):
+                    first = parse_riff_bar(self.SONG["riffs"][name])[0]
+                    self.assertIn(2, [n["str"] for n in first])
+
+    def test_the_low_part_rests_for_four_bars(self):
+        intro = section_parts(self.SONG["sections"][0])["low"]
+        self.assertEqual(intro[:4], ["rest"] * 4)
+        self.assertNotIn("rest", intro[4:])
+
+    def test_the_intro_tune_is_the_one_hand_line_twelve_frets_up(self):
+        intro = self.SONG["sections"][0]
+        for one_hand, tune in zip(section_riff(intro)[4:], section_parts(intro)["tune"][4:]):
+            with self.subTest(one_hand=one_hand, tune=tune):
+                self.assertEqual(self.notes(tune),
+                                 [(step, pitch + 12) for step, pitch in self.notes(one_hand)])
+
+    def test_the_tune_goes_no_higher_than_fret_20(self):
+        frets = [n["fret"] for section in self.SONG["sections"]
+                 for name in section_parts(section)["tune"]
+                 for tok in parse_riff_bar(self.SONG["riffs"][name]) for n in tok or []]
+        self.assertEqual(max(frets), 20)
+
+    def test_the_low_part_spells_c_over_e_in_the_c_bars(self):
+        for name in ("lc1", "lc2"):
+            self.assertEqual({p % 12 for _, p in self.notes(name)}, {4, 7, 0})
+
+    def test_the_first_four_bars_are_bars_5_and_6_twelve_frets_up(self):
+        played = section_riff(self.SONG["sections"][0])
+        self.assertEqual(played[:6], ["hd", "he", "hd", "he", "d1", "e1"])
+        for high, low in (("hd", "d1"), ("he", "e1")):
+            with self.subTest(high=high):
+                self.assertEqual(self.notes(high),
+                                 [(step, pitch + 12) for step, pitch in self.notes(low)])
+
+    def test_the_climb_stays_inside_the_bar_chord_except_the_walk_up(self):
+        # The first three thumb-side notes spell the chord; g2 walks G A B,
+        # and over C the climb still goes E G B.
+        chord = {"Dm": {2, 5, 9}, "Em": {4, 7, 11}, "C": {4, 7, 11}, "F": {5, 9, 0},
+                 "G": {7, 11, 2}, "Am": {9, 0, 4}}
+        for section in self.SONG["sections"]:
+            for bar, name in zip(jsdata.section_chords(section), section_riff(section)):
+                climb = [min(p for s, p in self.notes(name) if s == step) % 12
+                         for step in range(3)]
+                with self.subTest(section=section["name"], riff=name):
+                    if name == "g2":
+                        self.assertEqual(climb, [7, 9, 11])
+                    else:
+                        self.assertEqual(set(climb), chord[bar])
 
 
 if __name__ == "__main__":

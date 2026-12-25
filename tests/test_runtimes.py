@@ -19,7 +19,7 @@ from jsdata import SONGS
 #: song id -> (bar count claimed, runtime claimed, snippet that must appear
 #: verbatim in that song's notes)
 RUNTIME_CLAIMS = {
-    "ifiwere": (76, "2:21", "76 chords at 97 BPM comes to about <b>2:21</b>"),
+    "ifiwere": (72, "2:13", "72 bars at 97 BPM comes to about <b>2:13</b>"),
     "justlikeawoman": (140, "4:52", "That comes to 140 bars, about 4:52"),
     "goaway": (95, "2:59", "That's 95 bars, about 2:59"),
     "myfavouritegame": (129, "3:36", "the 129 bars come to 3:36"),

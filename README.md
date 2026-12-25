@@ -27,9 +27,11 @@ Five songs so far, picked from the selector at the top:
   plucks what. The thumb's string is re-marked per chord, so alternating-bass patterns show
   the correct bass note for the chord you're actually on.
 - **Note-for-note riffs** — a song can carry its lead part as exact string-and-fret notes,
-  sixteen steps to the bar, including slides (a note reached without plucking glides from the
+  on the same step grid as its patterns, including slides (a note reached without plucking glides from the
   one before it); the grid then shows the fret of every note. A bar can also hold
   two chords, one per half (`Cadd9,Bm/D` in `songs.js`).
+- **Separate parts** — a song can carry the record's lines as parts; you play one from the grid
+  while the sound setting plays them all (`parts` in `songs.js`).
 - **Multiple right-hand patterns per song**, plus a sparse "learning" pattern for locking
   the changes in before adding the full roll.
 - **Editable cues with built-in alignment** — see below.
@@ -78,14 +80,26 @@ study and practice. Please support these artists by buying their records.
 
 Different parts of this rest on very different evidence. Per song:
 
-**If I Were** — the voicings and picking pattern are transcribed from a video guitar lesson
-whose transcript was supplied directly, so there's no public link. All chords sit on the top
-four strings, thumb fixed on the D string, `p–i–m–a–m–i` throughout. No other source documents
-the right hand; the one published chart that mentions it suggests strumming. The chord order
-comes from a single published transcription (a second site that seemed to agree is a copy of
-it). The 3/4 reading is inferred: 76 bars at 97 BPM is 2:21 against the track's 2:15, about
-6 seconds long. One open question: two charts give the second chord of each verse line as `Am`,
-while an automatic chord detector hears `Em`; this page keeps `Am`.
+**If I Were** — the chords were checked by pitch analysis of the whole track, bar by bar. The song
+is one 16-bar loop, `Dm Em Dm C F G F G Dm Em Dm C F G Am G`, played four times (intro, two verses,
+outro), with a four-bar lead-in and four more bars as it fades. That is the one published
+transcription with three corrections: the second and tenth bars of a verse are `Em`, not `Am`; its
+last bar is `G`, not `C`; and the intro runs the same loop as the verse. The `C` is C/E: the low
+part plays E–G–C there while the climb plays E–G–B. 72 bars at 97 BPM is 2:13; about a second of
+silence at each end makes up the track's 2:15. The sung-line bars match the timestamps of a
+published synced lyric. The voicings and the `p–i–m–a–m–i` picking of the default pattern come from
+a video guitar lesson whose transcript was supplied directly, so there's no public link. They are
+that teacher's arrangement, not the record note for note.
+
+Three more patterns are transcribed from the audio. **Tune** and **Low guitar part** are separate
+lines at the record's pitch; **Climb and tune, one hand** puts the two main lines under one hand,
+with the tune an octave down from bar 5. The sound setting **All the record's parts** plays them
+together, so you can take one and hear the others. They were read from the stereo image, by
+comparing the four passes of the loop, and from the fade-out, where the low part is left almost
+alone. The tune's near-pure tones fit the Fender Rhodes in the credits rather than a plucked string.
+Which of the credited guitar and harp plays which low line is a judgement. Strings and frets are
+worked out from what rings together, or simply chosen; audio can't show them. Some quiet chord notes
+behind the first beat are left out.
 
 **Just Like a Woman** — the chords, capo, verse, chorus, bridge and the fill after each chorus
 come from Eyolf Østrem's

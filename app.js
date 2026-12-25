@@ -103,6 +103,10 @@ function glide(v, midi, from, dur){
                   o  slide out: the note sounding on that string slides
                      down the neck as it dies; nothing is plucked
    A section's `riff` names the bar to play under each of its bars.
+   A section can also carry `parts`, the record's separate lines: part
+   name -> bar names, like `riff`.  A pattern with `riff: true` shows the
+   section's `riff`; `riff: "tune"` shows the part of that name.  The
+   sound setting "all" plays every part at once, whichever is shown.
    ------------------------------------------------------------ */
 const RIFF_STRINGS = "EADGBe";
 const SLIDE_SECS = 0.05;      // how long a slide's travel takes
@@ -138,12 +142,19 @@ function silenceRiff(){
 
 const riffMidi = n => OPEN_MIDI[n.str] + n.fret + capo;
 
+/* The riff bar the current pattern shows under bar idx. */
+const riffName = idx =>
+  pattern.riff === true ? EVENTS[idx].riff : EVENTS[idx].parts[pattern.riff];
+
+const hasParts = () => SONG.sections.some(s => s.parts);
+
 /* A new note stops what came before it, as lifting a finger would:
    every note not marked to ring, and anything on the same string.
    A rest stops everything.  A slid-to or slid-out note instead takes
-   over the voice already sounding on its string. */
-function playRiff(idx, step, when){
-  const bar = RIFFS[EVENTS[idx].riff];
+   over the voice already sounding on its string.  Each `part` is its own
+   guitar: it never stops another part's notes. */
+function playRiff(name, step, when, part, level){
+  const bar = RIFFS[name];
   const tok = bar ? bar[step] : null;
   if (!tok) return;
   const notes = tok === "r" ? [] : tok;
@@ -151,7 +162,7 @@ function playRiff(idx, step, when){
   const moved = [];
   notes.forEach(n => {
     if (!n.slid && !n.slideOut) return;
-    const i = ringing.findIndex(v => v.str === n.str && !v.fading);
+    const i = ringing.findIndex(v => v.part === part && v.str === n.str && !v.fading);
     moved.push([n, i >= 0 ? ringing.splice(i, 1)[0] : null]);
   });
 
@@ -159,6 +170,7 @@ function playRiff(idx, step, when){
   if (tok === "r" || notes.some(n => !n.slideOut)){
     ringing = ringing.filter(v => {
       if (when - v.start > 3) return false;                  // long since faded
+      if (v.part !== part) return true;
       if (tok === "r" || !v.ring || notes.some(n => n.str === v.str)){ damp(v, when); return false; }
       return true;
     });
@@ -185,10 +197,10 @@ function playRiff(idx, step, when){
        played softly rather than dropped. */
     const t = when + i * 0.006, target = riffMidi(n);
     const v = pluck(n.slideIn ? target - SLIDE_IN_FRETS : target, t,
-                    n.dead ? 0.45 : n.slid ? 0.5 : 0.8, n.dead ? 0.04 : 1);
+                    (n.dead ? 0.45 : n.slid ? 0.5 : 0.8) * level, n.dead ? 0.04 : 1);
     if (!v || n.dead) return;
     if (n.slideIn) glide(v, target, t, SLIDE_SECS);
-    v.str = n.str; v.ring = n.ring; v.start = when;
+    v.part = part; v.str = n.str; v.ring = n.ring; v.start = when;
     ringing.push(v);
   });
 }
@@ -248,7 +260,11 @@ function stepStrings(shape, st){
    ============================================================ */
 function scheduleStep(idx, step, when){
   if (step % stepsPerBeat() === 0) click(when, step === 0);
-  if (pattern.riff) playRiff(idx, step, when);
+  if (soundMode === "all"){
+    const parts = EVENTS[idx].parts;
+    Object.keys(parts).forEach(k => playRiff(parts[k], step, when, k, 0.75));
+  }
+  else if (pattern.riff) playRiff(riffName(idx), step, when, "", 1);
   else {
     const shape = SONG.shapes[chordAt(idx, step)];
     const st = pattern.steps[step];
@@ -522,7 +538,7 @@ function buildPatGrid(){
 /* What the grid shows depends on where we are: a riff is drawn bar by
    bar, and a pattern's thumb string depends on the chord. */
 const markKey = (idx, step) =>
-  pattern.riff ? "riff:" + EVENTS[idx].riff : "chord:" + chordAt(idx, step);
+  pattern.riff ? "riff:" + riffName(idx) : "chord:" + chordAt(idx, step);
 
 /* The grid is re-marked whenever markKey() changes rather than once per
    pattern.  A riff shows the fret of every note it strikes. */
@@ -532,7 +548,7 @@ function markPattern(idx, step){
     c.textContent = "";
   });
   if (pattern.riff){
-    (RIFFS[EVENTS[idx].riff] || []).forEach((tok, si) => {
+    (RIFFS[riffName(idx)] || []).forEach((tok, si) => {
       if (!tok || tok === "r") return;
       tok.forEach(n => {
         const cell = document.querySelector('.pg-cell[data-step="' + si + '"][data-str="' + n.str + '"]');
@@ -689,10 +705,12 @@ function loadSong(id){
   SONG.sections.forEach((s, si) => {
     if (typeof s.chords === "string") s.chords = s.chords.trim().split(/\s+/);
     const riff = s.riff ? s.riff.trim().split(/\s+/) : [];
+    const parts = Object.keys(s.parts || {}).map(k => [k, s.parts[k].trim().split(/\s+/)]);
     s.start = EVENTS.length;
     s.chords.forEach((c, i) => {
       const two = c.split(",");
-      EVENTS.push({ chord:two[0], chord2:two[1] || null, sectionIdx:si, riff:riff[i] || null });
+      EVENTS.push({ chord:two[0], chord2:two[1] || null, sectionIdx:si, riff:riff[i] || null,
+                    parts:Object.fromEntries(parts.map(([k, bars]) => [k, bars[i]])) });
     });
     s.end = EVENTS.length;
   });
@@ -726,6 +744,12 @@ function loadSong(id){
   $("capo").value = capo;
   $("pattern").innerHTML = SONG.patterns.map((p, i) =>
     '<option value="' + i + '">' + p.name + "</option>").join("");
+  /* "All parts" is only offered by a song that has them. */
+  const all = $("sound").querySelector('[value="all"]');
+  if (all) all.remove();
+  if (hasParts()) $("sound").add(new Option("All the record's parts + click", "all"));
+  else if (soundMode === "all") soundMode = "both";
+  $("sound").value = soundMode;
   $("cueEdit").classList.remove("on");
   $("cueEdit").innerHTML = "&#9998; Cues";
   $("dots").innerHTML = Array.from({length:SONG.stepsPerBar}, (_, i) =>
@@ -846,7 +870,7 @@ $("tempo").oninput = e => {
   $("tempoOut").textContent = bpm <= 0 ? "frozen · 0%" : bpm + " BPM · " + pct + "%";
 };
 $("capo").onchange = e => { capo = +e.target.value; };
-$("sound").onchange = e => { soundMode = e.target.value; };
+$("sound").onchange = e => { soundMode = e.target.value; silenceRiff(); };
 $("pattern").onchange = e => {
   pattern = SONG.patterns[+e.target.value];
   silenceRiff();
